@@ -4,7 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Swiftcart - Portfolio Project</title>
-    <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d3b2e'/%3E%3Cpath d='M8 44V20h7l7 12 7-12h7v24' fill='none' stroke='%23eef2ea' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M40 20h18M49 20v24' fill='none' stroke='%23e0b04a' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d3b2e">
+<style>
+/* ===== Design system "the board" — tokens shared with montassartayachi.me ===== */
+:root {
+  --mask: #0d3b2e; --mask-deep: #0a2f25; --mask-raised: #114636;
+  --trace: #2f6b55; --silk: #eef2ea; --silk-dim: #a7c0b3;
+  --pad: #e0b04a; --pad-soft: #f0cf86; --fault: #f2a08e; --on-pad: #0a2f25;
+  --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--mask);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--trace) 55%, transparent) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--silk); font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 800; line-height: .92; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h3 { font-size: 1.5rem; }
+p { text-wrap: pretty; }
+img, svg, video { max-width: 100%; }
+pre { max-width: 100%; overflow-x: auto; }
+button, input, select, textarea { font-family: inherit; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { background: var(--mask); color: var(--silk); border: 1px solid var(--trace); border-radius: .25rem; }
+@media (max-width: 640px) { table { display: block; max-width: 100%; overflow-x: auto; } code { overflow-wrap: anywhere; } pre code { overflow-wrap: normal; } }
+::selection { background: var(--pad); color: var(--on-pad); }
+:focus-visible { outline: 2px solid var(--pad); outline-offset: 3px; border-radius: 2px; }
+.board-bar { border-bottom: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask); width: 100%; }
+.board-bar > div, .board-foot > div { box-sizing: border-box; width: 100%; max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; }
+.board-bar > div { min-height: 4rem; }
+.board-bar .board-name { font: 700 1.5rem/1 var(--display); letter-spacing: -0.025em; color: var(--silk); text-decoration: none; }
+.board-bar .board-name:hover { color: var(--pad); }
+.board-foot { border-top: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask-deep); width: 100%; position: relative; z-index: 1; text-align: left; }
+.board-foot > div { padding-block: 2rem; font: 400 .875rem/1.6 var(--sans); color: var(--silk-dim); }
+.board-foot a { display: inline-block; padding: .5rem 0; margin-left: 1.5rem; color: var(--silk); text-decoration: underline; text-decoration-color: var(--trace); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.board-foot a:first-child { margin-left: 0; }
+.board-foot a:hover { color: var(--pad); text-decoration-color: var(--pad); }
+@media (min-width: 768px) { .board-bar > div, .board-foot > div { padding-inline: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media print {
+  :root { --mask: #fff; --mask-deep: #fff; --mask-raised: #f3f5f2; --trace: #9db3a9; --silk: #14211c; --silk-dim: #41534b; --pad: #7a5a12; --pad-soft: #7a5a12; --fault: #a03a24; --on-pad: #fff; color-scheme: light; }
+  body { background-image: none; }
+  .board-bar, .board-foot { display: none; }
+}
+/* ===== Page styles ===== */
         * {
             margin: 0;
             padding: 0;
@@ -12,10 +65,9 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--sans);
             line-height: 1.6;
-            color: #1a1a1a;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--silk);
             min-height: 100vh;
         }
 
@@ -25,12 +77,12 @@
             top: 2rem;
             right: 2rem;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: var(--mask-deep);
+            backdrop-filter: none;
             border-radius: 50px;
             padding: 8px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+            border: 1px solid var(--trace);
             display: flex;
             gap: 4px;
         }
@@ -39,25 +91,25 @@
             padding: 10px 18px;
             border: none;
             background: transparent;
-            border-radius: 25px;
+            border-radius: .25rem;
             cursor: pointer;
             font-weight: 600;
             font-size: 14px;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            color: #64748b;
+            color: var(--silk-dim);
             position: relative;
             overflow: hidden;
         }
 
         .lang-btn.active {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
+            background: var(--pad);
+            color: var(--on-pad);
             transform: scale(1.05);
         }
 
         .lang-btn:hover:not(.active) {
-            background: rgba(102, 126, 234, 0.1);
-            color: #667eea;
+            background: var(--pad);
+            color: var(--on-pad);
         }
 
         /* Main Container */
@@ -71,18 +123,15 @@
         .hero {
             padding: 6rem 0 4rem;
             text-align: center;
-            color: white;
+            color: var(--silk);
         }
 
         .hero h1 {
             font-size: clamp(2.5rem, 5vw, 4rem);
             font-weight: 800;
             margin-bottom: 1rem;
-            background: linear-gradient(45deg, #fff, #e2e8f0);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            -webkit-text-fill-color: currentcolor;
+            text-shadow: none; color: var(--silk);
         }
 
         .hero .subtitle {
@@ -101,22 +150,22 @@
         }
 
         .tech-badge {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
+            background: transparent;
+            backdrop-filter: none;
             padding: 0.5rem 1rem;
-            border-radius: 25px;
+            border-radius: .25rem;
             font-size: 0.9rem;
             font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            border: 1px solid var(--trace);
         }
 
         /* Content Section */
         .content {
-            background: white;
-            border-radius: 2rem 2rem 0 0;
+            background: var(--mask-deep);
+            border-radius: .25rem .25rem 0 0;
             margin-top: 4rem;
             padding: 4rem 0;
-            box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.1);
+            box-shadow: none;
         }
 
         .section {
@@ -126,7 +175,7 @@
         .section h2 {
             font-size: 2.5rem;
             font-weight: 700;
-            color: #1a1a1a;
+            color: var(--silk);
             margin-bottom: 2rem;
             text-align: center;
             position: relative;
@@ -140,7 +189,7 @@
             transform: translateX(-50%);
             width: 60px;
             height: 4px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: var(--pad);
             border-radius: 2px;
         }
 
@@ -152,27 +201,27 @@
         }
 
         .overview-card {
-            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            background: var(--mask-raised);
             padding: 2rem;
-            border-radius: 1rem;
-            border-left: 4px solid #667eea;
+            border-radius: .25rem;
+            border-left: 4px solid var(--pad);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .overview-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: none;
         }
 
         .overview-card h3 {
             font-size: 1.3rem;
             font-weight: 600;
-            color: #1a1a1a;
+            color: var(--silk);
             margin-bottom: 1rem;
         }
 
         .overview-card p {
-            color: #64748b;
+            color: var(--silk-dim);
             line-height: 1.7;
         }
 
@@ -185,9 +234,9 @@
         }
 
         .tech-category {
-            background: linear-gradient(135deg, #fff, #f8fafc);
-            border: 1px solid #e2e8f0;
-            border-radius: 1rem;
+            background: var(--mask-raised);
+            border: 1px solid var(--trace);
+            border-radius: .25rem;
             padding: 2rem;
             transition: all 0.3s ease;
             position: relative;
@@ -201,16 +250,16 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: var(--pad);
         }
 
         .tech-category:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            box-shadow: none;
         }
 
         .tech-category h4 {
-            color: #1a1a1a;
+            color: var(--silk);
             font-size: 1.2rem;
             margin-bottom: 1.5rem;
             font-weight: 600;
@@ -223,9 +272,9 @@
 
         .tech-list li {
             padding: 0.7rem 0;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid var(--trace);
             font-size: 0.95rem;
-            color: #475569;
+            color: var(--silk-dim);
             transition: color 0.2s ease;
         }
 
@@ -235,13 +284,13 @@
 
         .tech-list li::before {
             content: "→";
-            color: #667eea;
+            color: var(--pad);
             font-weight: bold;
             margin-right: 0.5rem;
         }
 
         .tech-list li:hover {
-            color: #1a1a1a;
+            color: var(--silk);
         }
 
         /* Gallery Section */
@@ -253,9 +302,9 @@
         }
 
         .gallery-item {
-            background: linear-gradient(135deg, #fff, #f8fafc);
-            border: 1px solid #e2e8f0;
-            border-radius: 1rem;
+            background: var(--mask-raised);
+            border: 1px solid var(--trace);
+            border-radius: .25rem;
             padding: 1.5rem;
             text-align: center;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -271,7 +320,7 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: var(--pad);
             transform: scaleX(0);
             transition: transform 0.3s ease;
         }
@@ -282,7 +331,7 @@
 
         .gallery-item:hover {
             transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: none;
         }
 
         .gallery-item-icon {
@@ -297,7 +346,7 @@
 
         .gallery-item-title {
             font-size: 1rem;
-            color: #1a1a1a;
+            color: var(--silk);
             font-weight: 500;
             line-height: 1.4;
         }
@@ -305,9 +354,9 @@
         /* Video Section */
         .video-section {
             text-align: center;
-            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            background: var(--mask-raised);
             padding: 3rem;
-            border-radius: 1rem;
+            border-radius: .25rem;
             margin: 3rem 0;
         }
 
@@ -317,9 +366,9 @@
             margin: 2rem auto 0;
             padding-bottom: 56.25%;
             height: 0;
-            border-radius: 1rem;
+            border-radius: .25rem;
             overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            box-shadow: none;
         }
 
         .video-container iframe {
@@ -334,9 +383,9 @@
         .cta-section {
             text-align: center;
             padding: 4rem 2rem;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border-radius: 1rem;
+            background: var(--mask-raised);
+            color: var(--silk);
+            border-radius: .25rem;
             margin: 3rem 0;
         }
 
@@ -361,32 +410,32 @@
         }
 
         .btn-primary {
-            background: white;
-            color: #667eea;
+            background: var(--pad);
+            color: var(--on-pad);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            box-shadow: none;
         }
 
         .btn-secondary {
             background: transparent;
-            color: white;
-            border: 2px solid white;
+            color: var(--silk);
+            border: 2px solid var(--trace);
         }
 
         .btn-secondary:hover {
-            background: white;
-            color: #667eea;
+            background: var(--mask-deep);
+            color: var(--pad);
         }
 
         /* Footer */
         .footer {
             text-align: center;
             padding: 3rem;
-            color: #eeeeee;
-            border-top: 1px solid #e2e8f0;
+            color: var(--silk);
+            border-top: 1px solid var(--trace);
         }
 
         /* Modal */
@@ -398,8 +447,8 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
+            background-color: var(--mask-deep);
+            backdrop-filter: none;
         }
 
         .modal-content {
@@ -407,20 +456,20 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: white;
-            border-radius: 1rem;
+            background: var(--mask-deep);
+            border-radius: .25rem;
             padding: 2rem;
             text-align: center;
             max-width: 500px;
             width: 90%;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            box-shadow: none;
         }
 
         .close {
             position: absolute;
             top: 1rem;
             right: 1.5rem;
-            color: #64748b;
+            color: var(--silk-dim);
             font-size: 2rem;
             font-weight: bold;
             cursor: pointer;
@@ -428,7 +477,7 @@
         }
 
         .close:hover {
-            color: #1a1a1a;
+            color: var(--silk);
         }
 
         /* Language Content */
@@ -497,14 +546,14 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: white;
-    border-radius: 1rem;
+    background: var(--mask-deep);
+    border-radius: .25rem;
     padding: 2rem;
     text-align: center;
     max-width: 90%;
     max-height: 90vh;
     width: auto;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    box-shadow: none;
     overflow-y: auto;
 }
 
@@ -516,13 +565,16 @@
 #modal-image {
     max-width: 100%;
     max-height: 70vh;
-    border-radius: 0.5rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e2e8f0;
+    border-radius: .25rem;
+    box-shadow: none;
+    border: 1px solid var(--trace);
 }
-    </style>
+    
+</style>
 </head>
 <body>
+<div class="board-bar"><div><a class="board-name" href="https://montassartayachi.me/">Montassar Tayachi</a></div></div>
+
     <!-- Language Selector -->
     <div class="language-selector">
         <button class="lang-btn active" onclick="switchLanguage('fr')" data-lang="fr">Français</button>
@@ -650,7 +702,7 @@
                 <!-- Video Demo -->
                 <section class="section">
                     <div class="video-section">
-                        <h2 style="margin-bottom: 1rem;">Démonstration en vidéo</h2>
+                        <h2 style="margin-bottom: 1rem">Démonstration en vidéo</h2>
                         <p>Découvrez toutes les fonctionnalités de Swiftcart en action</p>
                         <div class="video-container">
                             <iframe src="https://www.youtube.com/embed/msrUjk02SLU" 
@@ -665,7 +717,7 @@
 
                 <!-- CTA Section -->
                 <section class="cta-section">
-                    <h2 style="color: white; margin-bottom: 1rem;">Intéressé par ce projet ?</h2>
+                    <h2 style="color: var(--silk); margin-bottom: 1rem">Intéressé par ce projet ?</h2>
                     <p>N'hésitez pas à me contacter pour discuter de collaboration ou pour en savoir plus sur ce projet.</p>
                     <div class="cta-buttons">
                         <a href="#" class="btn btn-primary">Voir le code source</a>
@@ -804,7 +856,7 @@
                 <!-- Video Demo -->
                 <section class="section">
                     <div class="video-section">
-                        <h2 style="margin-bottom: 1rem;">Video Demonstration</h2>
+                        <h2 style="margin-bottom: 1rem">Video Demonstration</h2>
                         <p>Discover all Swiftcart features in action</p>
                         <div class="video-container">
                             <iframe src="https://www.youtube.com/embed/msrUjk02SLU" 
@@ -819,7 +871,7 @@
 
                 <!-- CTA Section -->
                 <section class="cta-section">
-                    <h2 style="color: white; margin-bottom: 1rem;">Interested in this project?</h2>
+                    <h2 style="color: var(--silk); margin-bottom: 1rem">Interested in this project?</h2>
                     <p>Feel free to contact me to discuss collaboration or to learn more about this project.</p>
                     <div class="cta-buttons">
                         <a href="#" class="btn btn-primary">View source code</a>
@@ -845,7 +897,7 @@
         <span class="close" onclick="closeModal()">&times;</span>
         <h3 id="modal-title">Titre</h3>
         <div id="modal-image-container">
-            <img id="modal-image" src="" alt="" style="max-width: 100%; max-height: 70vh; border-radius: 0.5rem; margin: 1rem 0;">
+            <img id="modal-image" src="" alt="" style="max-width: 100%; max-height: 70vh; border-radius: .25rem; margin: 1rem 0">
         </div>
         <p id="modal-description">Cette fonctionnalité sera disponible prochainement avec les captures d'écran détaillées.</p>
     </div>
@@ -934,5 +986,6 @@
     window.addEventListener('load', animateOnScroll);
     window.addEventListener('scroll', animateOnScroll);
 </script>
+<div class="board-foot" role="contentinfo"><div><span>Montassar Tayachi</span><span><a href="https://montassartayachi.me/#projects">Tous les projets</a><a href="https://github.com/MontassarTayachi/Swiftcrad">Code source</a></span></div></div>
 </body>
 </html>
